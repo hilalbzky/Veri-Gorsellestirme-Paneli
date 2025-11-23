@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-4">Veri Özeti</h2>
+
+<div class="table-responsive mb-4">
+    {{ describe_table|safe }}
+</div>
+
+<h3 class="mb-3">Veri Bilgisi</h3>
+<pre class="bg-dark text-white p-3 rounded" style="white-space: pre-wrap;">
+{{ info_text }}
+</pre>
+
+<hr class="my-4">
+
+<h3 class="mb-3">Grafik Türü Seç</h3>
+
+<!-- Grafik Seçim Kartları -->
+<div class="row g-3">
+
+    <!-- Scatter -->
+    <div class="col-md-3">
+        <form method="POST" action="{{ url_for('plot') }}">
+            <input type="hidden" name="chart_type" value="scatter">
+            <div class="graph-card" onclick="this.closest('form').submit()">
+                <h5>📌 Scatter</h5>
+                <p class="mb-0 small">İki sayısal değişkenin ilişkisi</p>
+            </div>
+        </form>
+    </div>
+
+    <!-- Line -->
+    <div class="col-md-3">
+        <form method="POST" action="{{ url_for('plot') }}">
+            <input type="hidden" name="chart_type" value="line">
+            <div class="graph-card" onclick="this.closest('form').submit()">
+                <h5>📈 Line</h5>
+                <p class="mb-0 small">Trend analizleri</p>
+            </div>
+        </form>
+    </div>
+
+    <!-- Bar -->
+    <div class="col-md-3">
+        <form method="POST" action="{{ url_for('plot') }}">
+            <input type="hidden" name="chart_type" value="bar">
+            <div class="graph-card" onclick="this.closest('form').submit()">
+                <h5>📊 Bar</h5>
+                <p class="mb-0 small">Kategori karşılaştırmaları</p>
+            </div>
+        </form>
+    </div>
+
+    <!-- Histogram -->
+    <div class="col-md-3">
+        <form method="POST" action="{{ url_for('plot') }}">
+            <input type="hidden" name="chart_type" value="hist">
+            <div class="graph-card" onclick="this.closest('form').submit()">
+                <h5>📘 Histogram</h5>
+                <p class="mb-0 small">Dağılım analizi</p>
+            </div>
+        </form>
+    </div>
+
+    <!-- Box -->
+    <div class="col-md-3">
+        <form method="POST" action="{{ url_for('plot') }}">
+            <input type="hidden" name="chart_type" value="box">
+            <div class="graph-card" onclick="this.closest('form').submit()">
+                <h5>🟦 Boxplot</h5>
+                <p class="mb-0 small">Medyan / çeyrek analiz</p>
+            </div>
+        </form>
+    </div>
+
+    <!-- Pie -->
+    <div class="col-md-3">
+        <form method="POST" action="{{ url_for('plot') }}">
+            <input type="hidden" name="chart_type" value="pie">
+            <div class="graph-card" onclick="this.closest('form').submit()">
+                <h5>🥧 Pie</h5>
+                <p class="mb-0 small">Oransal dağılım</p>
+            </div>
+        </form>
+    </div>
+
+    <!-- Heatmap -->
+    <div class="col-md-3">
+        <form method="POST" action="{{ url_for('plot') }}">
+            <input type="hidden" name="chart_type" value="heatmap">
+            <div class="graph-card" onclick="this.closest('form').submit()">
+                <h5>🔥 Heatmap</h5>
+                <p class="mb-0 small">Korelasyon matrisi</p>
+            </div>
+        </form>
+    </div>
+
+</div>
+
+<hr class="my-4">
+
+<h3 class="mb-3">X ve Y Sütunlarını Seç</h3>
+
+<form method="POST" action="{{ url_for('plot') }}">
+
+    <div class="row mb-3">
+
+        <div class="col-md-6">
+            <label class="form-label">X Sütunu</label>
+            <select class="form-select" name="x_column" required>
+                {% for c in columns %}
+                    <option value="{{ c }}">{{ c }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label">Y Sütunu (Bazı grafiklerde isteğe bağlı)</label>
+            <select class="form-select" name="y_column">
+                <option value="">(Yok)</option>
+                {% for c in numeric_columns %}
+                    <option value="{{ c }}">{{ c }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+    </div>
+
+    <!-- Varsayılan chart_type -->
+    <input type="hidden" name="chart_type" value="scatter">
+
+    <button class="btn btn-primary mt-2">Grafik Oluştur</button>
+
+</form>
+
+{% endblock %}
+
